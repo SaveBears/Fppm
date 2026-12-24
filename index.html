@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ФППМ — Фонд поддержки Прибрежных медведей</title>
+  <style>
+    :root {
+      --bg: #0b1220;
+      --bg-2: #101a2e;
+      --panel: #14213a;
+      --panel-2: #1b2b48;
+      --line: #2a3d60;
+      --text: #dbe6f7;
+      --muted: #8ea3c4;
+      --accent: #7fd1ff;
+      --accent-2: #b7f7d8;
+      --danger: #ff6b6b;
+      --gold: #f2c97d;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Roboto, system-ui, sans-serif;
+      background: linear-gradient(180deg, #101a2e, #0b1220 45%);
+      color: var(--text);
+      min-height: 100vh;
+    }
+    .wrap {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 28px 18px 60px;
+    }
+    header { text-align: center; padding: 8px 0 24px; }
+    .gerb-box {
+      width: 190px;
+      height: 190px;
+      margin: 0 auto;
+      border-radius: 50%;
+      background: #101a2e;
+      border: 3px solid var(--line);
+      box-shadow: 0 0 0 6px rgba(127,209,255,.08), 0 18px 40px rgba(0,0,0,.5);
+      overflow: hidden;
+    }
+    .gerb-box svg { width: 100%; height: 100%; display: block; }
+    h1 { margin: 18px 0 6px; font-size: 34px; letter-spacing: .5px; }
+    .subtitle { color: var(--muted); font-size: 15px; max-width: 700px; margin: 0 auto; line-height: 1.5; }
+    .badge {
+      display: inline-block;
+      margin-top: 14px;
+      padding: 6px 14px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: var(--accent-2);
+      font-size: 13px;
+      background: rgba(183,247,216,.06);
+    }
+    section { margin-top: 38px; }
+    h2 { font-size: 20px; margin: 0 0 14px; display: flex; align-items: center; gap: 10px; }
+    h2::before { content: "●"; color: var(--accent); font-size: 14px; }
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+    .card {
+      background: linear-gradient(180deg, var(--panel-2), var(--panel));
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 20px;
+    }
+    .card .ico { font-size: 26px; }
+    .card h3 { margin: 12px 0 8px; font-size: 17px; }
+    .card p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.55; }
+    .panel {
+      background: linear-gradient(180deg, var(--panel-2), var(--panel));
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 20px;
+    }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    @media (max-width: 640px) { .row { grid-template-columns: 1fr; } }
+    label { display: block; font-size: 13px; color: var(--muted); margin-bottom: 6px; }
+    input, textarea {
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: #0d1729;
+      color: var(--text);
+      font-size: 14px;
+      outline: none;
+    }
+    textarea { resize: vertical; min-height: 80px; }
+    .btn {
+      margin-top: 14px;
+      padding: 11px 18px;
+      border-radius: 10px;
+      border: 1px solid var(--accent);
+      background: rgba(127,209,255,.15);
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-danger { border-color: var(--danger); background: rgba(255,107,107,.12); }
+    .reports { margin-top: 16px; display: grid; gap: 10px; }
+    .report {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      background: #0d1729;
+      border: 1px solid var(--line);
+      border-left: 3px solid var(--danger);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 14px;
+    }
+    .report .coords { color: var(--accent); font-family: monospace; }
+    .report .note { color: var(--muted); font-size: 13px; margin-top: 4px; }
+    .empty { color: var(--muted); font-size: 14px; }
+    .fish-box { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; justify-content: space-between; }
+    .fish-count { font-size: 34px; font-weight: 800; color: var(--accent-2); min-width: 80px; text-align: center; }
+    footer {
+      margin-top: 56px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 14px;
+      border-top: 1px solid var(--line);
+      padding-top: 24px;
+      line-height: 1.7;
+    }
+    .motto { color: var(--gold); font-weight: 600; font-size: 16px; }
+    .fineprint { font-size: 12px; color: #6b7f9f; margin-top: 10px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="gerb-box">
+        <!-- SVG-герб ФППМ -->
+        <svg viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="sky" cx="50%" cy="35%" r="65%">
+              <stop offset="0%" stop-color="#274b7a"/>
+              <stop offset="100%" stop-color="#0f1c33"/>
+            </radialGradient>
+          </defs>
+          <circle cx="150" cy="150" r="148" fill="#0b1220"/>
+          <circle cx="150" cy="150" r="136" fill="url(#sky)" stroke="#e8eef8" stroke-width="3"/>
+          <!-- Горы -->
+          <polygon points="40,150 95,75 140,140" fill="#dbe6f7" opacity=".85"/>
+          <polygon points="160,140 205,68 265,150" fill="#c5d5eb" opacity=".85"/>
+          <!-- Ели -->
+          <polygon points="80,160 88,130 96,160" fill="#1d3b2e"/>
+          <polygon points="110,165 119,130 128,165" fill="#173226"/>
+          <polygon points="200,165 209,128 218,165" fill="#173226"/>
+          <polygon points="230,160 238,130 246,160" fill="#1d3b2e"/>
+          <!-- Медведь: голова -->
+          <circle cx="110" cy="105" r="18" fill="#3b2a1f"/>
+          <circle cx="190" cy="105" r="18" fill="#3b2a1f"/>
+          <circle cx="150" cy="150" r="62" fill="#4a3526"/>
+          <ellipse cx="150" cy="170" rx="34" ry="30" fill="#6b513c"/>
+          <ellipse cx="150" cy="180" rx="14" ry="10" fill="#1c1510"/>
+          <circle cx="128" cy="140" r="5" fill="#0c0907"/>
+          <circle cx="172" cy="140" r="5" fill="#0c0907"/>
+          <path d="M136 198 Q150 208 164 198" stroke="#1c1510" stroke-width="4" fill="none" stroke-linecap="round"/>
+          <!-- Рыбы -->
+          <g transform="translate(55,205) rotate(-25)">
+            <ellipse cx="0" cy="0" rx="24" ry="9" fill="#9fc5e8"/>
+            <polygon points="20,0 32,-8 32,8" fill="#7fa8d0"/>
+            <circle cx="-14" cy="-2" r="2" fill="#0b1220"/>
+          </g>
+          <g transform="translate(245,205) rotate(25) scale(-1,1)">
+            <ellipse cx="0" cy="0" rx="24" ry="9" fill="#9fc5e8"/>
+            <polygon points="20,0 32,-8 32,8" fill="#7fa8d0"/>
+            <circle cx="-14" cy="-2" r="2" fill="#0b1220"/>
+          </g>
+          <!-- Лопух (листья) -->
+          <path d="M45 240 Q85 215 110 250 Q80 275 45 240Z" fill="#3f7355"/>
+          <path d="M255 240 Q215 215 190 250 Q220 275 255 240Z" fill="#3f7355"/>
+          <!-- Перечёркнутый пистолет -->
+          <g transform="translate(150,260)">
+            <rect x="-22" y="-8" width="44" height="12" rx="3" fill="#c0392b"/>
+            <rect x="10" y="-8" width="10" height="26" rx="3" fill="#8e2a20"/>
+            <line x1="-28" y1="18" x2="28" y2="-22" stroke="#ff4d4d" stroke-width="5" stroke-linecap="round"/>
+            <line x1="-28" y1="-22" x2="28" y2="18" stroke="#ff4d4d" stroke-width="5" stroke-linecap="round"/>
+          </g>
+        </svg>
+      </div>
+      <h1>ФППМ</h1>
+      <p class="subtitle">Фонд поддержки Прибрежных медведей — независимая организация по защите прав и спокойствия медведей Прибрежного шоссе и прилегающих локаций.</p>
+      <span class="badge">🐻 Официальный канал · работаем по регламенту</span>
+    </header>
+
+    <section>
+      <h2>Главные задачи</h2>
+      <div class="cards">
+        <div class="card">
+          <div class="ico">🎯</div>
+          <h3>Мониторинг пиротехники</h3>
+          <p>Взяли на особый учёт всех выживальщиков с сигнальными пистолетами. Особенно одного известного гражданина. Вы знаете, о ком мы.</p>
+        </div>
+        <div class="card">
+          <div class="ico">🌨️</div>
+          <h3>Контроль погодных рычагов</h3>
+          <p>Наслать внезапную метель на три дня или включить полярное сияние в нужный момент — наша работа. Без бюрократии, по звонку.</p>
+        </div>
+        <div class="card">
+          <div class="ico">🐻‍❄️</div>
+          <h3>Защита медвежьих тылов</h3>
+          <p>Никакой дискриминации по видовой принадлежности. Все медведи равны, но некоторые — ровнее (шутка, проверено юристами Фонда).</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Сообщить о нарушителе</h2>
+      <div class="panel">
+        <div class="row">
+          <div>
+            <label>Координаты / локация</label>
+            <input id="coords" type="text" placeholder="Прибрежное шоссе, 14 км, у гаража">
+          </div>
+          <div>
+            <label>Кто нарушитель</label>
+            <input id="who" type="text" placeholder="Гражданин с сигнальным пистолетом">
+          </div>
+        </div>
+        <div style="margin-top:12px">
+          <label>Отчёт</label>
+          <textarea id="note" placeholder="Что произошло..."></textarea>
+        </div>
+        <button class="btn" onclick="addReport()">📌 Оставить координаты</button>
+        <div class="reports" id="reports"></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Мирные подношения</h2>
+      <div class="panel fish-box">
+        <div>
+          <div style="color:var(--muted);font-size:14px">Свежая рыба у гаража</div>
+          <div style="font-size:13px;color:var(--muted);margin-top:4px">Учитывается каждая рыбёшка. Честно. Почти.</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:16px">
+          <div class="fish-count" id="fishCount">0</div>
+          <button class="btn" onclick="addFish()">🐟 +1 рыба</button>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="motto">Берегите мишек. Пейте чай из лопуха.</div>
+      <div class="fineprint">ФППМ не является государственным органом, но очень старается выглядеть солидно.</div>
+    </footer>
+  </div>
+
+  <script>
+    let reports = [];
+    let fish = 0;
+
+    try {
+      const savedReports = localStorage.getItem('fppm_reports_v2');
+      if (savedReports) reports = JSON.parse(savedReports);
+      const savedFish = localStorage.getItem('fppm_fish_v2');
+      if (savedFish) fish = Number(savedFish) || 0;
+    } catch (e) {
+      console.log('localStorage недоступен, работаем без сохранения');
+    }
+
+    function esc(s) {
+      return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    }
+
+    function renderReports() {
+      const box = document.getElementById('reports');
+      if (!box) return;
+      if (!reports.length) {
+        box.innerHTML = '<div class="empty">Пока никого не задержали. Подозрительная тишина.</div>';
+        return;
+      }
+      let html = '';
+      for (let i = 0; i < reports.length; i++) {
+        const r = reports[i];
+        html += '<div class="report"><div><div class="coords">' + esc(r.coords) + '</div><div class="note">' +
+          (r.who ? 'Нарушитель: ' + esc(r.who) + '. ' : '') +
+          (r.note ? esc(r.note) : '') +
+          '</div></div><button class="btn btn-danger" style="margin:0;padding:8px 12px" onclick="removeReport(' + i + ')">Удалить</button></div>';
+      }
+      box.innerHTML = html;
+    }
+
+    function addReport() {
+      const coordsEl = document.getElementById('coords');
+      const whoEl = document.getElementById('who');
+      const noteEl = document.getElementById('note');
+      const coords = coordsEl.value.trim();
+      if (!coords) { coordsEl.focus(); return; }
+      reports.unshift({ coords: coords, who: whoEl.value.trim(), note: noteEl.value.trim() });
+      try { localStorage.setItem('fppm_reports_v2', JSON.stringify(reports)); } catch(e) {}
+      coordsEl.value = '';
+      whoEl.value = '';
+      noteEl.value = '';
+      renderReports();
+    }
+
+    function removeReport(idx) {
+      reports.splice(idx, 1);
+      try { localStorage.setItem('fppm_reports_v2', JSON.stringify(reports)); } catch(e) {}
+      renderReports();
+    }
+
+    function addFish() {
+      fish = fish + 1;
+      try { localStorage.setItem('fppm_fish_v2', String(fish)); } catch(e) {}
+      const el = document.getElementById('fishCount');
+      if (el) el.textContent = fish;
+    }
+
+    function renderFish() {
+      const el = document.getElementById('fishCount');
+      if (el) el.textContent = fish;
+    }
+
+    renderReports();
+    renderFish();
+  </script>
+</body>
+</html>
