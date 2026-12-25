@@ -199,6 +199,23 @@
     }
     .about-text p { margin: 0 0 12px; }
     .about-text p:last-child { margin-bottom: 0; }
+    .criminal {
+  background: #0d1729;
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--danger);
+  border-radius: 12px;
+  padding: 16px;
+  font-size: 14px;
+  line-height: 1.55;
+}
+.criminal h3 {
+  margin: 0 0 10px;
+  font-size: 16px;
+  color: var(--danger);
+}
+.criminal p { margin: 0 0 8px; color: var(--muted); }
+.criminal p:last-child { margin-bottom: 0; }
+.criminal strong { color: var(--text); }
         .cards {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
@@ -451,14 +468,18 @@
           <div class="reports" id="reports"></div>
         </div>
       </section>
-      <section>
-        <h2>🚨 Список приступников</h2>
-        <div class="panel">
-          <div class="empty">
-            Реестр нарушителей скоро будет добавлен.<br>
-            Следствие ведёт Пума, приставы-лоси уже выехали.
-          </div>
-        </div>
+        <section>
+  <h2>🚨 Список приступников</h2>
+  <div class="panel">
+    <div class="criminal">
+      <h3>🚨 ПРОТОКОЛ № 001 | Гражданин Стрелок (STRELOK)</h3>
+      <p><strong>Статья:</strong> Пиротехнический вандализм и угроза расправы.</p>
+      <p><strong>Локация:</strong> Прибрежное шоссе</p>
+      <p><strong>Статус:</strong> 🟢 Режим тишины (условно-досрочное перемирие).</p>
+      <p><strong>Суть нарушения:</strong> Совершил немотивированный выстрел из сигнальной ракетницы в тыл патрульного медведя. Выложил видео доказательство в открытый доступ (177 000+ просмотров). Планировал рецидив с целью заготовки шкуры.</p>
+      <p><strong>Итог рассмотрения:</strong> В ходе прямого эфира (режим «Чистилище») фигурант пошёл на сделку со следствием и официально отказался от пошива медвежьей кровати. Сигнальный пистолет оставлен под спутниковым наблюдением ФППМ. Метель временно отменена.</p>
+    </div>
+  </div>
       </section>
     </div>
     <div id="fish" class="hidden">
