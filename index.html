@@ -21,30 +21,160 @@
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      font-family: "Segoe UI", Roboto, system-ui, sans-serif;
-      background: linear-gradient(180deg, #101a2e, #0b1220 45%);
+      font-family: "Segoe UI", Roboto, system-ui, -apple-system, sans-serif;
+      background:
+        radial-gradient(1200px 600px at 15% -10%, rgba(127, 209, 255, 0.16), transparent 60%),
+        radial-gradient(900px 500px at 90% 0%, rgba(183, 247, 216, 0.10), transparent 55%),
+        linear-gradient(180deg, var(--bg-2), var(--bg) 40%);
       color: var(--text);
       min-height: 100vh;
+      overflow-x: hidden;
+    }
+    .snow {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background-image:
+        radial-gradient(2px 2px at 20% 30%, rgba(255,255,255,.55), transparent),
+        radial-gradient(2px 2px at 70% 10%, rgba(255,255,255,.4), transparent),
+        radial-gradient(1.5px 1.5px at 40% 70%, rgba(255,255,255,.45), transparent),
+        radial-gradient(2px 2px at 85% 60%, rgba(255,255,255,.35), transparent),
+        radial-gradient(1.5px 1.5px at 10% 85%, rgba(255,255,255,.4), transparent);
+      animation: drift 18s linear infinite;
+      opacity: .7;
+    }
+    @keyframes drift {
+      from { transform: translateY(-20px); }
+      to { transform: translateY(20px); }
+    }
+    .menu-btn {
+      position: fixed;
+      top: 14px;
+      left: 14px;
+      z-index: 30;
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: rgba(20, 33, 58, 0.9);
+      color: var(--text);
+      font-size: 22px;
+      cursor: pointer;
+      backdrop-filter: blur(6px);
+    }
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,.55);
+      z-index: 40;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .25s ease;
+    }
+    .overlay.open { opacity: 1; pointer-events: auto; }
+    .sidebar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      width: 82%;
+      max-width: 320px;
+      background: linear-gradient(180deg, var(--panel-2), var(--panel));
+      border-right: 1px solid var(--line);
+      z-index: 50;
+      transform: translateX(-105%);
+      transition: transform .28s ease;
+      display: flex;
+      flex-direction: column;
+      padding: 18px;
+      overflow-y: auto;
+    }
+    .sidebar.open { transform: translateX(0); }
+    .sidebar-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+    .sidebar-title { font-weight: 700; letter-spacing: .5px; }
+    .close-btn {
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 22px;
+      cursor: pointer;
+    }
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      color: var(--text);
+      text-decoration: none;
+      font-size: 15px;
+      cursor: pointer;
+      margin-bottom: 6px;
+      background: transparent;
+      width: 100%;
+      text-align: left;
+    }
+    .nav-item:hover { background: rgba(127,209,255,.08); }
+    .nav-item.active {
+      background: rgba(127,209,255,.14);
+      border-color: var(--accent);
+    }
+    .sidebar-motto {
+      margin-top: auto;
+      padding-top: 20px;
+      color: var(--gold);
+      font-size: 13px;
+      text-align: center;
+      line-height: 1.5;
     }
     .wrap {
+      position: relative;
+      z-index: 1;
       max-width: 1040px;
       margin: 0 auto;
-      padding: 28px 18px 60px;
+      padding: 72px 20px 64px;
     }
+    section { margin-top: 38px; }
+    .hidden { display: none !important; }
+    h1 {
+      margin: 18px 0 6px;
+      font-size: clamp(24px, 4.2vw, 38px);
+      letter-spacing: .5px;
+      text-align: center;
+    }
+    h2 {
+      font-size: 20px;
+      margin: 0 0 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    h2::before { content: "●"; color: var(--accent); font-size: 14px; }
     header { text-align: center; padding: 8px 0 24px; }
-    .gerb-box {
-      width: 190px;
-      height: 190px;
-      margin: 0 auto;
+    .gerb {
+      width: 180px;
+      height: 180px;
       border-radius: 50%;
-      background: #101a2e;
+      object-fit: cover;
       border: 3px solid var(--line);
       box-shadow: 0 0 0 6px rgba(127,209,255,.08), 0 18px 40px rgba(0,0,0,.5);
-      overflow: hidden;
+      background: var(--panel);
+      display: inline-block;
     }
-    .gerb-box svg { width: 100%; height: 100%; display: block; }
-    h1 { margin: 18px 0 6px; font-size: 34px; letter-spacing: .5px; }
-    .subtitle { color: var(--muted); font-size: 15px; max-width: 700px; margin: 0 auto; line-height: 1.5; }
+    .subtitle {
+      color: var(--muted);
+      font-size: 15px;
+      max-width: 760px;
+      margin: 0 auto;
+      line-height: 1.55;
+    }
     .badge {
       display: inline-block;
       margin-top: 14px;
@@ -55,25 +185,35 @@
       font-size: 13px;
       background: rgba(183,247,216,.06);
     }
-    section { margin-top: 38px; }
-    h2 { font-size: 20px; margin: 0 0 14px; display: flex; align-items: center; gap: 10px; }
-    h2::before { content: "●"; color: var(--accent); font-size: 14px; }
-    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
-    .card {
-      background: linear-gradient(180deg, var(--panel-2), var(--panel));
-      border: 1px solid var(--line);
-      border-radius: 16px;
-      padding: 20px;
-    }
-    .card .ico { font-size: 26px; }
-    .card h3 { margin: 12px 0 8px; font-size: 17px; }
-    .card p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.55; }
     .panel {
       background: linear-gradient(180deg, var(--panel-2), var(--panel));
       border: 1px solid var(--line);
       border-radius: 16px;
       padding: 20px;
+      box-shadow: 0 10px 26px rgba(0,0,0,.3);
     }
+    .about-text {
+      color: var(--text);
+      font-size: 15px;
+      line-height: 1.65;
+    }
+    .about-text p { margin: 0 0 12px; }
+    .about-text p:last-child { margin-bottom: 0; }
+        .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: linear-gradient(180deg, var(--panel-2), var(--panel));
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 10px 26px rgba(0,0,0,.3);
+    }
+    .card .ico { font-size: 24px; }
+    .card h3 { margin: 10px 0 8px; font-size: 16px; }
+    .card p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.55; }
     .row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
     @media (max-width: 640px) { .row { grid-template-columns: 1fr; } }
     label { display: block; font-size: 13px; color: var(--muted); margin-bottom: 6px; }
@@ -115,9 +255,89 @@
     }
     .report .coords { color: var(--accent); font-family: monospace; }
     .report .note { color: var(--muted); font-size: 13px; margin-top: 4px; }
-    .empty { color: var(--muted); font-size: 14px; }
-    .fish-box { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; justify-content: space-between; }
-    .fish-count { font-size: 34px; font-weight: 800; color: var(--accent-2); min-width: 80px; text-align: center; }
+    .empty { color: var(--muted); font-size: 14px; line-height: 1.6; }
+    .fish-box {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 18px;
+      justify-content: space-between;
+    }
+    .fish-count {
+      font-size: 36px;
+      font-weight: 800;
+      color: var(--accent-2);
+      min-width: 80px;
+      text-align: center;
+    }
+    .progress {
+      height: 10px;
+      border-radius: 999px;
+      background: #0d1729;
+      border: 1px solid var(--line);
+      overflow: hidden;
+      margin-top: 12px;
+    }
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      transition: width .3s ease;
+    }
+    .toggle-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      padding: 14px;
+      background: #0d1729;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      margin-bottom: 10px;
+    }
+    .toggle-info h3 { margin: 0 0 4px; font-size: 15px; }
+    .toggle-info p { margin: 0; color: var(--muted); font-size: 13px; }
+    .switch {
+      position: relative;
+      width: 52px;
+      height: 28px;
+      flex-shrink: 0;
+    }
+    .switch input { opacity: 0; width: 0; height: 0; }
+    .slider {
+      position: absolute;
+      inset: 0;
+      cursor: pointer;
+      background: #22324f;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      transition: .2s;
+    }
+    .slider:before {
+      content: "";
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      left: 3px;
+      top: 3px;
+      background: var(--muted);
+      border-radius: 50%;
+      transition: .2s;
+    }
+    .switch input:checked + .slider {
+      background: rgba(127,209,255,.35);
+      border-color: var(--accent);
+    }
+    .switch input:checked + .slider:before {
+      transform: translateX(24px);
+      background: var(--accent);
+    }
+    .weather-status {
+      margin-top: 16px;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.6;
+    }
     footer {
       margin-top: 56px;
       text-align: center;
@@ -132,96 +352,230 @@
   </style>
 </head>
 <body>
+  <div class="snow"></div>
+  <button class="menu-btn" id="menuBtn" aria-label="Меню">☰</button>
+  <div class="overlay" id="overlay"></div>
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-head">
+      <div class="sidebar-title">ФППМ</div>
+      <button class="close-btn" id="closeBtn" aria-label="Закрыть">✕</button>
+    </div>
+    <button class="nav-item active" data-section="home">🏠 Главная</button>
+    <button class="nav-item" data-section="account">🚨 Особый учёт</button>
+    <button class="nav-item" data-section="fish">🐟 Реестр подношений</button>
+    <button class="nav-item" data-section="weather">🌦 Погодные рычаги</button>
+    <div class="sidebar-motto">Берегите мишек.<br>Пейте чай из лопуха.</div>
+  </aside>
   <div class="wrap">
-    <header>
-      <div class="gerb-box">
- <img src="gerb.png" alt="Герб ФППМ" style="width:100%;height:100%;object-fit:cover;border-radius:50%;display:block;">
-      </div>
-      <h1>ФППМ</h1>
-      <p class="subtitle">Фонд поддержки Прибрежных медведей — независимая организация по защите прав и спокойствия медведей Прибрежного шоссе и прилегающих локаций.</p>
-      <span class="badge">🐻 Официальный канал · работаем по регламенту</span>
-    </header>
-
-    <section>
-      <h2>Главные задачи</h2>
-      <div class="cards">
-        <div class="card">
-          <div class="ico">🎯</div>
-          <h3>Мониторинг пиротехники</h3>
-          <p>Взяли на особый учёт всех выживальщиков с сигнальными пистолетами. Особенно одного известного гражданина. Вы знаете, о ком мы.</p>
+    <div id="home">
+      <header>
+        <img src="gerb.png" alt="Герб ФППМ" class="gerb">
+        <h1>ФОНД ПОДДЕРЖКИ ПРИБРЕЖНЫХ МЕДВЕДЕЙ (ФППМ)</h1>
+        <p class="subtitle">
+          Официальный надзорный и правозащитный орган острова Великого Медведя
+          (сектор «Прибрежное шоссе — гараж Квонсет»).
+        </p>
+        <span class="badge">🐻 Официальный канал · работаем по регламенту</span>
+      </header>
+      <section>
+        <h2>🐻 О ведомстве</h2>
+        <div class="panel about-text">
+          <p>
+            Фонд Поддержки Прибрежных Медведей — независимая бюрократическая структура,
+            стоящая на страже покоя, территориальной неприкосновенности и здорового образа
+            жизни коренных хозяев Прибрежного шоссе.
+          </p>
+          <p>
+            Наши подопечные — убеждённые трезвенники и сторонники ЗОЖ, рацион которых
+            состоит исключительно из талой воды, свежего лосося и целебного чая из лопуха.
+            Любые попытки очернить репутацию косолапых граждан или посягнуть на их шкуры
+            пресекаются по всей строгости лесного законодательства.
+          </p>
         </div>
-        <div class="card">
-          <div class="ico">🌨️</div>
-          <h3>Контроль погодных рычагов</h3>
-          <p>Наслать внезапную метель на три дня или включить полярное сияние в нужный момент — наша работа. Без бюрократии, по звонку.</p>
-        </div>
-        <div class="card">
-          <div class="ico">🐻‍❄️</div>
-          <h3>Защита медвежьих тылов</h3>
-          <p>Никакой дискриминации по видовой принадлежности. Все медведи равны, но некоторые — ровнее (шутка, проверено юристами Фонда).</p>
-        </div>
-      </div>
-    </section>
-
-    <section>
-      <h2>Сообщить о нарушителе</h2>
-      <div class="panel">
-        <div class="row">
-          <div>
-            <label>Координаты / локация</label>
-            <input id="coords" type="text" placeholder="Прибрежное шоссе, 14 км, у гаража">
+      </section>
+      <section>
+        <h2>📋 Основные задачи Фонда</h2>
+        <div class="cards">
+          <div class="card">
+            <div class="ico">🎯</div>
+            <h3>Мониторинг и фиксация нарушений</h3>
+            <p>Круглосуточное наблюдение за действиями выживших, охотников и стримеров в периметре гаража «Квонсет».</p>
           </div>
-          <div>
-            <label>Кто нарушитель</label>
-            <input id="who" type="text" placeholder="Гражданин с сигнальным пистолетом">
+          <div class="card">
+            <div class="ico">⚖️</div>
+            <h3>Правовая защита и правосудие</h3>
+            <p>Передача дел злостных браконьеров и пироманов в Лесной Верховный Суд (председатель — неподкупная Пума, служба приставов — Лось, конвой — волчий патруль).</p>
+          </div>
+          <div class="card">
+            <div class="ico">📣</div>
+            <h3>Борьба с дезинформацией</h3>
+            <p>Разоблачение провокаций и фейков со стороны экстремистской группировки ФБПМ («Фонд по Борьбе с Прибрежными Медведями»).</p>
+          </div>
+          <div class="card">
+            <div class="ico">🌨️</div>
+            <h3>Климатическое регулирование</h3>
+            <p>Оперативное управление погодными условиями острова для принуждения нарушителей к миру.</p>
+          </div>
+          <div class="card">
+            <div class="ico">🐟</div>
+            <h3>Учёт продовольственных репараций</h3>
+            <p>Строгий контроль за добровольной и принудительной сдачей рыбы в пользу медвежьего сообщества.</p>
           </div>
         </div>
-        <div style="margin-top:12px">
-          <label>Отчёт</label>
-          <textarea id="note" placeholder="Что произошло..."></textarea>
+      </section>
+    </div>
+        <div id="account" class="hidden">
+      <section>
+        <h2>📢 Сообщить о правонарушении</h2>
+        <div class="panel">
+          <p class="about-text" style="margin-bottom:16px">
+            Стали свидетелем незаконного применения сигнальной ракетницы, стрельбы из лука
+            или клеветы в адрес прибрежных медведей? Заполните форму ниже. Каждое обращение
+            рассматривается присяжными (воронами и зайцами) в порядке живой очереди.
+          </p>
+          <div class="row">
+            <div>
+              <label>Координаты / локация</label>
+              <input id="coords" type="text" placeholder="Прибрежное шоссе, 14 км, у гаража">
+            </div>
+            <div>
+              <label>Кто нарушитель</label>
+              <input id="who" type="text" placeholder="Гражданин с сигнальным пистолетом">
+            </div>
+          </div>
+          <div style="margin-top:12px">
+            <label>Отчёт</label>
+            <textarea id="note" placeholder="Что произошло..."></textarea>
+          </div>
+          <button class="btn" onclick="addReport()">📌 Оставить координаты</button>
+          <div class="reports" id="reports"></div>
         </div>
-        <button class="btn" onclick="addReport()">📌 Оставить координаты</button>
-        <div class="reports" id="reports"></div>
-      </div>
-    </section>
-
-    <section>
-      <h2>Мирные подношения</h2>
-      <div class="panel fish-box">
-        <div>
-          <div style="color:var(--muted);font-size:14px">Свежая рыба у гаража</div>
-          <div style="font-size:13px;color:var(--muted);margin-top:4px">Учитывается каждая рыбёшка. Честно. Почти.</div>
+      </section>
+      <section>
+        <h2>🚨 Список приступников</h2>
+        <div class="panel">
+          <div class="empty">
+            Реестр нарушителей скоро будет добавлен.<br>
+            Следствие ведёт Пума, приставы-лоси уже выехали.
+          </div>
         </div>
-        <div style="display:flex;align-items:center;gap:16px">
-          <div class="fish-count" id="fishCount">0</div>
-          <button class="btn" onclick="addFish()">🐟 +1 рыба</button>
+      </section>
+    </div>
+    <div id="fish" class="hidden">
+      <section>
+        <h2>🐟 Реестр подношений</h2>
+        <div class="panel">
+          <p class="about-text" style="margin-bottom:18px">
+            Строгий учёт свежей рыбы, переданной у гаража. Каждая рыбёшка — вклад
+            в спокойствие мишек.
+          </p>
+          <div class="fish-box">
+            <div>
+              <div style="color:var(--muted);font-size:14px">Свежая рыба у гаража</div>
+              <div style="font-size:13px;color:var(--muted);margin-top:4px">
+                Норма на месяц: 30 хвостов
+              </div>
+            </div>
+            <div style="display:flex;align-items:center;gap:16px">
+              <div class="fish-count" id="fishCount">0</div>
+              <button class="btn" style="margin:0" onclick="addFish()">🐟 +1 рыба</button>
+            </div>
+          </div>
+          <div class="progress"><div class="progress-bar" id="fishBar"></div></div>
+          <div class="weather-status" id="fishPlan">План выполнен на 0%</div>
         </div>
-      </div>
-    </section>
-
+      </section>
+    </div>
+    <div id="weather" class="hidden">
+      <section>
+        <h2>🌦 Погодные рычаги</h2>
+        <div class="panel">
+          <p class="about-text" style="margin-bottom:18px">
+            Пульт управления погодой Прибрежного шоссе. Просим не трогать без необходимости —
+            рычаги капризные.
+          </p>
+          <div class="toggle-row">
+            <div class="toggle-info">
+              <h3>❄️ Метель</h3>
+              <p>Внезапная метель на три дня, ветер северный.</p>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="tMeteor" onchange="updateWeather()">
+              <span class="slider"></span>
+            </label>
+          </div>
+          <div class="toggle-row">
+            <div class="toggle-info">
+              <h3>🌌 Полярное сияние</h3>
+              <p>Зелёное, яркое, для настроения.</p>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="tAurora" onchange="updateWeather()">
+              <span class="slider"></span>
+            </label>
+          </div>
+          <div class="toggle-row">
+            <div class="toggle-info">
+              <h3>🌑 Полярная ночь</h3>
+              <p>Фонарики у гаража включены.</p>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="tNight" onchange="updateWeather()">
+              <span class="slider"></span>
+            </label>
+          </div>
+          <div class="weather-status" id="weatherStatus">
+            Все рычаги в норме. Один слегка залип — смазали рыбьим жиром.
+          </div>
+        </div>
+      </section>
+    </div>
     <footer>
       <div class="motto">Берегите мишек. Пейте чай из лопуха.</div>
-      <div class="fineprint">ФППМ не является государственным органом, но очень старается выглядеть солидно.</div>
+      <div class="fineprint">
+        ФППМ не является государственным органом, но очень старается выглядеть солидно.
+      </div>
     </footer>
   </div>
-
   <script>
-    let reports = [];
-    let fish = 0;
-
-    try {
-      const savedReports = localStorage.getItem('fppm_reports_v2');
-      if (savedReports) reports = JSON.parse(savedReports);
-      const savedFish = localStorage.getItem('fppm_fish_v2');
-      if (savedFish) fish = Number(savedFish) || 0;
-    } catch (e) {
-      console.log('localStorage недоступен, работаем без сохранения');
+    const sidebar = document.getElementById('sidebar');
+    const overlay = document.getElementById('overlay');
+    const menuBtn = document.getElementById('menuBtn');
+    const closeBtn = document.getElementById('closeBtn');
+    function openMenu() {
+      sidebar.classList.add('open');
+      overlay.classList.add('open');
     }
-
+    function closeMenu() {
+      sidebar.classList.remove('open');
+      overlay.classList.remove('open');
+    }
+    menuBtn.onclick = openMenu;
+    closeBtn.onclick = closeMenu;
+    overlay.onclick = closeMenu;
+    const sections = ['home', 'account', 'fish', 'weather'];
+    const navItems = document.querySelectorAll('.nav-item');
+    navItems.forEach(item => {
+      item.onclick = () => {
+        const target = item.getAttribute('data-section');
+        sections.forEach(s => {
+          const el = document.getElementById(s);
+          if (el) el.classList.toggle('hidden', s !== target);
+        });
+        navItems.forEach(n => n.classList.remove('active'));
+        item.classList.add('active');
+        closeMenu();
+        window.scrollTo(0, 0);
+      };
+    });
+    let reports = [];
+    try {
+      const saved = localStorage.getItem('fppm_reports_v2');
+      if (saved) reports = JSON.parse(saved);
+    } catch(e) {}
     function esc(s) {
       return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
     }
-
     function renderReports() {
       const box = document.getElementById('reports');
       if (!box) return;
@@ -239,7 +593,6 @@
       }
       box.innerHTML = html;
     }
-
     function addReport() {
       const coordsEl = document.getElementById('coords');
       const whoEl = document.getElementById('who');
@@ -253,27 +606,48 @@
       noteEl.value = '';
       renderReports();
     }
-
     function removeReport(idx) {
       reports.splice(idx, 1);
       try { localStorage.setItem('fppm_reports_v2', JSON.stringify(reports)); } catch(e) {}
       renderReports();
     }
-
+    let fish = 0;
+    try {
+      const savedFish = localStorage.getItem('fppm_fish_v2');
+      if (savedFish) fish = Number(savedFish) || 0;
+    } catch(e) {}
+    function renderFish() {
+      const el = document.getElementById('fishCount');
+      const bar = document.getElementById('fishBar');
+      const plan = document.getElementById('fishPlan');
+      if (el) el.textContent = fish;
+      const pct = Math.min(100, Math.round((fish / 30) * 100));
+      if (bar) bar.style.width = pct + '%';
+      if (plan) plan.textContent = 'План выполнен на ' + pct + '%';
+    }
     function addFish() {
       fish = fish + 1;
       try { localStorage.setItem('fppm_fish_v2', String(fish)); } catch(e) {}
-      const el = document.getElementById('fishCount');
-      if (el) el.textContent = fish;
+      renderFish();
     }
-
-    function renderFish() {
-      const el = document.getElementById('fishCount');
-      if (el) el.textContent = fish;
+    function updateWeather() {
+      const m = document.getElementById('tMeteor').checked;
+      const a = document.getElementById('tAurora').checked;
+      const n = document.getElementById('tNight').checked;
+      const st = document.getElementById('weatherStatus');
+      let parts = [];
+      if (m) parts.push('метель активна (3 дня, ветер северный)');
+      if (a) parts.push('полярное сияние включено');
+      if (n) parts.push('полярная ночь, фонарики у гаража горят');
+      if (st) {
+        st.textContent = parts.length
+          ? 'Активно: ' + parts.join('; ') + '.'
+          : 'Все рычаги в норме. Один слегка залип — смазали рыбьим жиром.';
+      }
     }
-
     renderReports();
     renderFish();
+    updateWeather();
   </script>
 </body>
 </html>
